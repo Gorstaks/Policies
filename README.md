@@ -16,7 +16,8 @@ A Windows security baseline stored as a local Group Policy backup, with the tool
 
 ## What the baseline enforces
 
-- `registry.pol` holds 1,319 settings (915 machine, 404 user): the original policy plus every setting from GSecurity's `GSecurity.reg`. Group Policy re-applies them at startup, logon and each refresh (about every 90 minutes), so they cannot drift. That includes ordinary system and user keys, not only `Software\Policies`: a value removed from this file later is not undone on machines that already applied it.
+- `registry.pol` holds 1,320 settings (916 machine, 404 user). Group Policy re-applies them at startup, logon and each refresh (about every 90 minutes). That includes ordinary system and user keys, not only `Software\Policies`: a value removed from this file later is not undone on machines that already applied it.
+- The machine WinINet policy enables server certificate revocation checking. Applications with independent TLS stacks may use their own settings.
 - User settings apply to every account that signs in, not only the account that ran setup.
 - Three whole-key deletions in `GSecurity.reg` (`MountPoints2` and two Explorer namespace entries) cannot be expressed in `registry.pol` and stay in the `.reg`.
 - PowerShell script block logging is on. Transcription, module logging and invocation logging are off: with Gnyida installed they recorded every run of its PowerShell firewall check, about 3,700 a day.
